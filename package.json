@@ -13,27 +13,27 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
-    "@prismicio/client": "^7.22.0",
-    "@prismicio/next": "^2.3.1",
-    "@prismicio/react": "^3.4.1",
-    "convex": "^1.45.0",
-    "lucide-react": "^1.41.0",
-    "motion": "^12.23.24",
-    "next": "^16.3.8",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "@prismicio/client": "^7.23.1",
+    "@prismicio/next": "^2.4.0",
+    "@prismicio/react": "^3.5.1",
+    "convex": "^1.50.0",
+    "lucide-react": "^1.73.0",
+    "motion": "^12.43.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@slicemachine/adapter-next": "^0.3.98",
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^22.14.0",
-    "@types/react": "19.2.18",
-    "autoprefixer": "^10.5.5",
-    "esbuild": "^0.25.0",
-    "postcss": "^8.5.28",
-    "prismic-ts-codegen": "^0.1.30",
-    "slice-machine-ui": "^2.21.5",
-    "tailwindcss": "^4.3.3",
-    "typescript": "~5.8.2"
+    "@slicemachine/adapter-next": "^0.3.100",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "autoprefixer": "^10.6.2",
+    "esbuild": "^0.25.12",
+    "postcss": "^8.5.33",
+    "prismic-ts-codegen": "^0.1.31",
+    "slice-machine-ui": "^2.21.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.8.3"
   }
 }
