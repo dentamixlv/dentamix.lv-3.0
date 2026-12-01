@@ -2,11 +2,40 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-function handleRequest(request: NextRequest) {
+function buildCsp(nonce: string): string {
+  const isDev = process.env.NODE_ENV !== 'production';
+  const scriptSrc = [
+    "'self'",
+    `'nonce-${nonce}'`,
+    "'strict-dynamic'",
+    ...(isDev ? ["'unsafe-eval'"] : []),
+    'https://*.prismic.io',
+    'https://*.convex.cloud',
+    'https://www.googletagmanager.com',
+    'https://*.google-analytics.com',
+  ].join(' ');
+
+  return [
+    "default-src 'self';",
+    `script-src ${scriptSrc};`,
+    "connect-src 'self' https://*.prismic.io https://*.convex.cloud wss://*.convex.cloud https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://*.aiplatform.googleapis.com wss://*.aiplatform.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.doubleclick.net https://*.google.com;",
+    "img-src 'self' data: blob: https://*.prismic.io https://images.unsplash.com https://images.prismic.io https://*.google-analytics.com https://www.googletagmanager.com https://*.doubleclick.net https://*.google.com;",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;",
+    "font-src 'self' data: https://fonts.gstatic.com;",
+    "media-src 'self' https://*.prismic.io https://*.prismic.io/dentamix-v30/;",
+    "frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com;",
+    "object-src 'none';",
+    "base-uri 'self';",
+  ].join(' ');
+}
+
+function handleRequest(request: NextRequest, nonce: string, cspHeader: string) {
   const { pathname } = request.nextUrl;
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-pathname', pathname);
+  requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('Content-Security-Policy', cspHeader);
 
   // Skip static files, api routes, image optimization, and slicemachine
   if (
@@ -279,13 +308,16 @@ function handleRequest(request: NextRequest) {
     return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
   }
 
-  return NextResponse.next();
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export function proxy(request: NextRequest) {
-  const response = handleRequest(request);
+  const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+  const cspHeader = buildCsp(nonce);
+  const response = handleRequest(request, nonce, cspHeader);
 
   // Inject HTTP security headers and Vary: Accept for content negotiation
+  response.headers.set('Content-Security-Policy', cspHeader);
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');

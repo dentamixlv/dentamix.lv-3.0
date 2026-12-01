@@ -12,6 +12,14 @@ describe('Agent Readiness & Protocol Compliance', () => {
     assert.match(res.headers.get('content-type') || '', /text\/html/);
     assert.match(res.headers.get('vary') || '', /accept/i);
 
+    const csp = res.headers.get('content-security-policy') || '';
+    const scriptSrcMatch = csp.match(/script-src[^;]*/);
+    assert.ok(scriptSrcMatch, 'CSP must include script-src');
+    assert.match(scriptSrcMatch[0], /'nonce-[^']+'/);
+    assert.match(scriptSrcMatch[0], /'strict-dynamic'/);
+    assert.doesNotMatch(scriptSrcMatch[0], /'unsafe-inline'/);
+    assert.doesNotMatch(scriptSrcMatch[0], /'unsafe-eval'/);
+
     const html = await res.text();
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /"contactPoint"/);

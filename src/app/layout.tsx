@@ -1,4 +1,5 @@
 import { Manrope, Playfair_Display } from 'next/font/google';
+import { headers } from 'next/headers';
 import './globals.css';
 import { createClient } from '../prismicio';
 
@@ -63,6 +64,7 @@ export default async function RootLayout({
   params: Promise<{ lang?: string | string[] }>;
 }) {
   const { lang } = await params;
+  const nonce = (await headers()).get('x-nonce') || undefined;
   const resolvedLang = Array.isArray(lang) ? lang[0] : lang;
   const htmlLang = resolvedLang === 'en' ? 'en' : 'lv';
 
@@ -85,9 +87,11 @@ export default async function RootLayout({
         {/* Google tag (gtag.js) */}
         <script
           async
+          nonce={nonce}
           src="https://www.googletagmanager.com/gtag/js?id=G-H5G60JK2JS"
         />
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
