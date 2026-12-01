@@ -1,11 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
-import Image from 'next/image';
-
 import { SliceZone } from '@prismicio/react';
 import { components } from '../../slices';
 import { getTestimonials } from '../../data/testimonials';

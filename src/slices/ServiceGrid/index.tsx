@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -31,29 +30,6 @@ interface ServiceGridProps {
   slice: ServiceGridSlice;
 }
 
-const staggerContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05
-    }
-  }
-} as const;
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 6 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'tween' as const,
-      ease: 'easeOut',
-      duration: 0.45
-    }
-  }
-} as const;
-
 export default function ServiceGrid({ slice }: ServiceGridProps) {
   const params = useParams();
   const langList = params?.lang;
@@ -78,13 +54,7 @@ export default function ServiceGrid({ slice }: ServiceGridProps) {
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Cards grid */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={staggerContainerVariants}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
           {slice.items.map((item, idx) => {
             const badgeText  = item.badge_text || (isEn ? 'SERVICE' : 'PAKALPOJUMS');
             const titleText  = item.title || '';
@@ -101,8 +71,7 @@ export default function ServiceGrid({ slice }: ServiceGridProps) {
             const imageAlt   = item.image?.alt || titleText;
 
             return (
-              <motion.div
-                variants={fadeUpVariants}
+              <div
                 key={idx}
                 className="bg-white border border-[#efedec] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between group"
                 id={`service-grid-card-${idx}`}
@@ -115,6 +84,8 @@ export default function ServiceGrid({ slice }: ServiceGridProps) {
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 30vw"
                     className="object-cover hover-scale-103"
+                    priority={idx === 0}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
                   />
                 </Link>
 
@@ -164,10 +135,10 @@ export default function ServiceGrid({ slice }: ServiceGridProps) {
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
 
       </div>
     </section>

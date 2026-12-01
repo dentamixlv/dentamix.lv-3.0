@@ -40,21 +40,18 @@ export default async function Page({ params }: PageProps) {
   const locale = getPrismicLocale(lang);
   const client = createClient();
 
-  let slices = null;
-  let document = null;
-  let prismicBlogPosts = null;
-  try {
-    document = await client.getByUID('page', 'blogs', { lang: locale });
-    slices = document?.data?.slices || null;
-  } catch (error) {
-    console.warn("No Prismic page document for 'blogs' found, falling back to standalone blog posts list.");
-  }
+  const [document, prismicBlogPosts] = await Promise.all([
+    client.getByUID('page', 'blogs', { lang: locale }).catch(() => {
+      console.warn("No Prismic page document for 'blogs' found, falling back to standalone blog posts list.");
+      return null;
+    }),
+    client.getAllByType('blog_post', { lang: locale }).catch((error) => {
+      console.warn("Failed to pre-fetch blog posts on the server", error);
+      return null;
+    }),
+  ]);
 
-  try {
-    prismicBlogPosts = await client.getAllByType('blog_post', { lang: locale });
-  } catch (error) {
-    console.warn("Failed to pre-fetch blog posts on the server", error);
-  }
+  const slices = document?.data?.slices || null;
 
   const title = document?.data?.meta_title || (locale === 'en-us' ? 'Dentamix Blog | Knowledge & Dental Advice' : 'Blogs un padomi | Dentamix zobārstniecība');
   const description = document?.data?.meta_description || '';

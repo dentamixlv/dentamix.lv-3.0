@@ -53,12 +53,12 @@ function formatMessageContent(content: string) {
   });
 }
 
-export default function ChatAssistant() {
+export default function ChatAssistant({ initialOpen = false }: { initialOpen?: boolean }) {
   const pathname = usePathname();
   const isEn = pathname.startsWith("/en");
 
   // State
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [conversationId, setConversationId] = useState<Id<"conversations"> | null>(null);
   const [inputValue, setInputValue] = useState("");
   const [isSending, setIsSending] = useState(false);

@@ -47,33 +47,28 @@ export default async function Page({ params }: PageProps) {
   const locale = getPrismicLocale(lang);
   const client = createClient();
 
-  let slices = null;
-  let document = null;
-  try {
-    const uid = locale === 'en-us' ? 'prices' : 'cenas';
-    try {
-      document = await client.getByUID('page', uid, { lang: locale });
-    } catch (e) {
-      const fallbackUid = uid === 'cenas' ? 'prices' : 'cenas';
-      document = await client.getByUID('page', fallbackUid, { lang: locale });
-    }
-    slices = document?.data?.slices || null;
-  } catch (error) {
-    console.warn("No Prismic page document for 'prices' / 'cenas' found, falling back to standalone prices list.");
-  }
+  const uid = locale === 'en-us' ? 'prices' : 'cenas';
+  const fallbackUid = uid === 'cenas' ? 'prices' : 'cenas';
+
+  const [document, initialPriceItems] = await Promise.all([
+    client
+      .getByUID('page', uid, { lang: locale })
+      .catch(() => client.getByUID('page', fallbackUid, { lang: locale }))
+      .catch(() => {
+        console.warn("No Prismic page document for 'prices' / 'cenas' found, falling back to standalone prices list.");
+        return null;
+      }),
+    getPricesFromGoogleSheets(locale).catch(() => {
+      console.warn("Failed to fetch Google Sheets prices server-side, client-side fallback will be used.");
+      return [];
+    }),
+  ]);
+
+  const slices = document?.data?.slices || null;
 
   const title = document?.data?.meta_title || (locale === 'en-us' ? 'Prices & Quality | Dentamix Dental Clinic' : 'Cenas un kvalitāte | Dentamix zobārstniecība');
   const description = document?.data?.meta_description || '';
   const imageUrl = document?.data?.schema_image?.url || null;
-
-  let initialPriceItems = [];
-  if (!slices || slices.length === 0) {
-    try {
-      initialPriceItems = await getPricesFromGoogleSheets(locale);
-    } catch (error) {
-      console.warn("Failed to fetch Google Sheets prices server-side, client-side fallback will be used.", error);
-    }
-  }
 
   const content = slices && slices.length > 0 ? (
     (() => {
@@ -82,12 +77,12 @@ export default async function Page({ params }: PageProps) {
         const mainSlices = slices.slice(0, -1);
         return (
           <>
-            <SliceZone slices={mainSlices} components={components} />
-            <SliceZone slices={[lastSlice]} components={components} context={{ isBottom: true }} />
+            <SliceZone slices={mainSlices} components={components} context={{ initialPriceItems }} />
+            <SliceZone slices={[lastSlice]} components={components} context={{ initialPriceItems, isBottom: true }} />
           </>
         );
       }
-      return <SliceZone slices={slices} components={components} />;
+      return <SliceZone slices={slices} components={components} context={{ initialPriceItems }} />;
     })()
   ) : (
     <PricesClient langCode={locale} initialPriceItems={initialPriceItems} />

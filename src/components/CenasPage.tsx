@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 
 
 export interface PriceItem {
@@ -160,32 +159,11 @@ export default function CenasPage({ onBook, langCode = 'lv', priceItems = [], hi
     };
   });
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { type: 'tween' as const, ease: 'easeOut', duration: 0.55 }
-    }
-  } as const;
-
-  const staggerContainer = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.08 }
-    }
-  } as const;
-
   return (
     <div className={`${hideHeader ? 'pt-2 pb-16 md:pt-4 md:pb-24' : 'pt-8 pb-16 md:pt-12 md:pb-24'} max-w-7xl mx-auto px-6`} id="prices-page-view">
       {/* 1. Header with Badge */}
       {!hideHeader && (
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={fadeUpVariants}
-          className="text-center max-w-2xl mx-auto mb-12"
-        >
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
             {isEn ? 'Pricelist' : 'Cenrādis'}
           </span>
@@ -195,20 +173,14 @@ export default function CenasPage({ onBook, langCode = 'lv', priceItems = [], hi
           <p className="text-base text-[#6a5b5e] mt-2 font-medium">
             {isEn ? 'Clear and simple pricing with zero hidden fees and full cost transparency.' : 'Skaidrs un saprotams cenrādis bez slēptiem maksājumiem ar pilnīgu izmaksu pārredzamību.'}
           </p>
-        </motion.div>
+        </div>
       )}
 
       {/* 3. List of Categories and Rows */}
       {priceItems.length > 0 ? (
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-          className="space-y-12"
-        >
+        <div className="space-y-12">
           {groupedCategories.map((cat) => (
-            <motion.div 
-              variants={fadeUpVariants}
+            <div 
               key={cat.id}
               className="bg-white border border-[#efedec] rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
             >
@@ -276,9 +248,9 @@ export default function CenasPage({ onBook, langCode = 'lv', priceItems = [], hi
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       ) : (
         /* Loading Skeleton */
         <div className="space-y-12">

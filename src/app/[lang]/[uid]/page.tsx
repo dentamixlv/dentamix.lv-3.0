@@ -69,21 +69,29 @@ export default async function Page({ params }: PageProps) {
     }
   }
 
-  // Pre-fetch data for slices on the server to prevent client-side hydration waterfalls
+  // Only pre-fetch collection data for slices actually present on this page
+  const pageSlices = document?.data?.slices || [];
+  const sliceTypes = new Set(pageSlices.map((s: any) => s.slice_type));
+  const needsServices = sliceTypes.has('service_page');
+  const needsBlogs = sliceTypes.has('blog_grid') || sliceTypes.has('blog_page');
+  const needsTestimonials = sliceTypes.has('testimonial_grid') || sliceTypes.has('testimonial_block');
+
   let prismicServices = null;
   let prismicBlogPosts = null;
   let prismicTestimonials = null;
-  try {
-    const [servicesRes, blogsRes, testimonialsRes] = await Promise.all([
-      client.getAllByType('service', { lang: locale }).catch(() => []),
-      client.getAllByType('blog_post', { lang: locale }).catch(() => []),
-      client.getAllByType('testimonial', { lang: locale }).catch(() => []),
-    ]);
-    prismicServices = servicesRes;
-    prismicBlogPosts = blogsRes;
-    prismicTestimonials = testimonialsRes;
-  } catch (err) {
-    console.warn("Failed to pre-fetch static slice data on server", err);
+  if (needsServices || needsBlogs || needsTestimonials) {
+    try {
+      const [servicesRes, blogsRes, testimonialsRes] = await Promise.all([
+        needsServices ? client.getAllByType('service', { lang: locale }).catch(() => []) : Promise.resolve(null),
+        needsBlogs ? client.getAllByType('blog_post', { lang: locale }).catch(() => []) : Promise.resolve(null),
+        needsTestimonials ? client.getAllByType('testimonial', { lang: locale }).catch(() => []) : Promise.resolve(null),
+      ]);
+      prismicServices = servicesRes;
+      prismicBlogPosts = blogsRes;
+      prismicTestimonials = testimonialsRes;
+    } catch (err) {
+      console.warn("Failed to pre-fetch static slice data on server", err);
+    }
   }
 
   let alternateLanguageUrl = null;

@@ -46,27 +46,24 @@ export default async function Page({ params }: PageProps) {
   const locale = getPrismicLocale(lang);
   const client = createClient();
 
-  let slices = null;
-  let document = null;
-  let prismicServices = null;
-  try {
-    const uid = locale === 'en-us' ? 'services' : 'pakalpojumi';
-    try {
-      document = await client.getByUID('page', uid, { lang: locale });
-    } catch (e) {
-      const fallbackUid = uid === 'pakalpojumi' ? 'services' : 'pakalpojumi';
-      document = await client.getByUID('page', fallbackUid, { lang: locale });
-    }
-    slices = document?.data?.slices || null;
-  } catch (error) {
-    console.warn("No Prismic page document for 'services' found, falling back to standalone services list.");
-  }
+  const uid = locale === 'en-us' ? 'services' : 'pakalpojumi';
+  const fallbackUid = uid === 'pakalpojumi' ? 'services' : 'pakalpojumi';
 
-  try {
-    prismicServices = await client.getAllByType('service', { lang: locale });
-  } catch (error) {
-    console.warn("Failed to pre-fetch services on the server", error);
-  }
+  const [document, prismicServices] = await Promise.all([
+    client
+      .getByUID('page', uid, { lang: locale })
+      .catch(() => client.getByUID('page', fallbackUid, { lang: locale }))
+      .catch(() => {
+        console.warn("No Prismic page document for 'services' found, falling back to standalone services list.");
+        return null;
+      }),
+    client.getAllByType('service', { lang: locale }).catch((error) => {
+      console.warn("Failed to pre-fetch services on the server", error);
+      return null;
+    }),
+  ]);
+
+  const slices = document?.data?.slices || null;
 
   const title = document?.data?.meta_title || (locale === 'en-us' ? 'Our Services | Dentamix Dental Clinic' : 'Mūsu pakalpojumi | Dentamix zobārstniecība');
   const description = document?.data?.meta_description || '';

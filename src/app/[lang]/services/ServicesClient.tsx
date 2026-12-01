@@ -1,35 +1,11 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 import { getServices } from '../../../data';
-
-const staggerContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05
-    }
-  }
-} as const;
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'tween' as const,
-      ease: 'easeOut',
-      duration: 0.55
-    }
-  }
-} as const;
 
 const translations = {
   lv: {
@@ -69,12 +45,7 @@ export default function ServicesClient({ langCode, customServices, hideHeader = 
   return (
     <div className={`${hideHeader ? 'pt-2 pb-0 md:pt-4 md:pb-0' : 'py-16 md:py-24'} max-w-7xl mx-auto px-6`}>
       {!hideHeader && (
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={fadeUpVariants}
-          className="text-center max-w-2xl mx-auto mb-12"
-        >
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
             {t.tag}
           </span>
@@ -84,20 +55,13 @@ export default function ServicesClient({ langCode, customServices, hideHeader = 
           <p className="text-base text-[#6a5b5e] mt-2 font-medium">
             {t.sub}
           </p>
-        </motion.div>
+        </div>
       )}
 
       {/* Services cards list grid matching dentists style */}
-      <motion.div 
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={staggerContainerVariants}
-        className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10"
-      >
-        {services.map((serv) => (
-          <motion.div 
-            variants={fadeUpVariants}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        {services.map((serv, idx) => (
+          <div 
             key={serv.id} 
             className="bg-white border border-[#efedec] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between group"
             id={`service-card-${serv.id}`}
@@ -110,6 +74,8 @@ export default function ServicesClient({ langCode, customServices, hideHeader = 
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 30vw"
                 className="object-cover hover-scale-103"
+                priority={idx === 0}
+                fetchPriority={idx === 0 ? 'high' : undefined}
               />
             </Link>
 
@@ -147,9 +113,9 @@ export default function ServicesClient({ langCode, customServices, hideHeader = 
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

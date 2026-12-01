@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -86,12 +85,7 @@ export default function DoctorsClient({ langCode, customDoctors, hideHeader = fa
     <div className={`${hideHeader ? 'pt-2 pb-0 md:pt-4 md:pb-0' : 'py-16 md:py-24'} max-w-7xl mx-auto px-6`}>
       {/* Title and subtitle header */}
       {!hideHeader && (
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={fadeUpVariants}
-          className="text-center max-w-2xl mx-auto mb-12"
-        >
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
             {t.tag}
           </span>
@@ -101,20 +95,13 @@ export default function DoctorsClient({ langCode, customDoctors, hideHeader = fa
           <p className="text-base text-[#6a5b5e] mt-2 font-medium">
             {t.sub}
           </p>
-        </motion.div>
+        </div>
       )}
 
       {/* Doctor cards list grid */}
-      <motion.div 
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={staggerContainerVariants}
-        className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10"
-      >
-        {doctors.filter(d => d.id !== 'dr-janis-berzins').map((doc) => (
-          <motion.div 
-            variants={fadeUpVariants}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        {doctors.filter(d => d.id !== 'dr-janis-berzins').map((doc, idx) => (
+          <div 
             key={doc.id} 
             className="bg-white border border-[#efedec] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between group"
             id={`doctor-card-${doc.id}`}
@@ -127,6 +114,8 @@ export default function DoctorsClient({ langCode, customDoctors, hideHeader = fa
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 30vw"
                 className="object-cover hover-scale-103"
+                priority={idx === 0}
+                fetchPriority={idx === 0 ? 'high' : undefined}
               />
             </Link>
 
@@ -163,21 +152,15 @@ export default function DoctorsClient({ langCode, customDoctors, hideHeader = fa
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
 
       {/* Interactive Consultation Invite Banner bottom */}
       {!hideHeader && (
         <section className="mt-20 md:mt-28 bg-white border-y border-[#efedec] py-16">
           <div className="max-w-4xl mx-auto px-6 text-center">
-            <motion.div 
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={scaleInVariants}
-              className="bg-[#f2dde1]/15 border border-[#d9c1c2]/50 p-8 md:p-14 rounded-3xl space-y-6"
-            >
+            <div className="bg-[#f2dde1]/15 border border-[#d9c1c2]/50 p-8 md:p-14 rounded-3xl space-y-6">
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#511B29]">
                 {t.wantBookTitle}
               </h3>
@@ -191,7 +174,7 @@ export default function DoctorsClient({ langCode, customDoctors, hideHeader = fa
               >
                 {t.bookVisit}
               </Link>
-            </motion.div>
+            </div>
           </div>
         </section>
       )}

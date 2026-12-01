@@ -46,27 +46,24 @@ export default async function Page({ params }: PageProps) {
   const locale = getPrismicLocale(lang);
   const client = createClient();
 
-  let slices = null;
-  let document = null;
-  let prismicTestimonials = null;
-  try {
-    const uid = locale === 'en-us' ? 'testimonials' : 'atsauksmes';
-    try {
-      document = await client.getByUID('page', uid, { lang: locale });
-    } catch (e) {
-      const fallbackUid = uid === 'atsauksmes' ? 'testimonials' : 'atsauksmes';
-      document = await client.getByUID('page', fallbackUid, { lang: locale });
-    }
-    slices = document?.data?.slices || null;
-  } catch (error) {
-    console.warn("No Prismic page document for 'testimonials' found, falling back to standalone testimonials list.");
-  }
+  const uid = locale === 'en-us' ? 'testimonials' : 'atsauksmes';
+  const fallbackUid = uid === 'atsauksmes' ? 'testimonials' : 'atsauksmes';
 
-  try {
-    prismicTestimonials = await client.getAllByType('testimonial', { lang: locale });
-  } catch (error) {
-    console.warn("Failed to pre-fetch testimonials on the server", error);
-  }
+  const [document, prismicTestimonials] = await Promise.all([
+    client
+      .getByUID('page', uid, { lang: locale })
+      .catch(() => client.getByUID('page', fallbackUid, { lang: locale }))
+      .catch(() => {
+        console.warn("No Prismic page document for 'testimonials' found, falling back to standalone testimonials list.");
+        return null;
+      }),
+    client.getAllByType('testimonial', { lang: locale }).catch((error) => {
+      console.warn("Failed to pre-fetch testimonials on the server", error);
+      return null;
+    }),
+  ]);
+
+  const slices = document?.data?.slices || null;
 
   const title = document?.data?.meta_title || (locale === 'en-us' ? 'Patient Testimonials | Dentamix Dental Clinic' : 'Atsauksmes | Dentamix zobārstniecība');
   const description = document?.data?.meta_description || '';

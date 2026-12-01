@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { ArrowLeft, Clock, Check, ShieldCheck, Sparkles, Droplet, Scissors, Activity, CalendarDays, ChevronDown } from 'lucide-react';
-import { motion } from 'motion/react';
 import { Service } from '../types';
 import CTABlock from './CTABlock';
 interface ServiceDetailPageProps {
@@ -246,36 +245,13 @@ export default function ServiceDetailPage({ service, onBack, onBookService, lang
     faqSub: isEn ? 'Everything you need to know before visiting our exceptional specialists.' : 'Viss, kas Jums jāzina, pirms dodies uz vizīti pie mūsu izcilajiem speciālistiem.'
   };
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { type: 'tween' as const, ease: 'easeOut', duration: 0.55 }
-    }
-  } as const;
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  } as const;
-
   return (
-    <motion.div 
-      initial="hidden"
-      animate="visible"
-      variants={staggerContainer}
+    <div 
       className="pt-8 pb-16 md:pt-12 md:pb-24 max-w-7xl mx-auto px-6"
       id={`service-detail-page-${service.id}`}
     >
       {/* Centered Page Header */}
-      <motion.div 
-        variants={fadeUpVariants}
-        className="text-center max-w-2xl mx-auto mb-12"
-      >
+      <div className="text-center max-w-2xl mx-auto mb-12">
         <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
           {t.tag}
         </span>
@@ -285,13 +261,13 @@ export default function ServiceDetailPage({ service, onBack, onBookService, lang
         <p className="text-base text-[#6a5b5e] mt-2 font-medium">
           {service.description}
         </p>
-      </motion.div>
+      </div>
 
       {/* 2. Main Left-Aligned Two-Column Content Page */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-start text-left">
         
         {/* Left Column: Descriptions & Detailed Info Box */}
-        <motion.div variants={fadeUpVariants} className="space-y-6">
+        <div className="space-y-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#f2dde1]/35 border border-[#d9c1c2]/20 flex items-center justify-center shrink-0">
               {getServiceIconLarge(service.iconName)}
@@ -320,10 +296,10 @@ export default function ServiceDetailPage({ service, onBack, onBookService, lang
               {t.noteDisclaimer}
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Right Column: Standards Checklists & Visit Information */}
-        <motion.div variants={fadeUpVariants} className="space-y-6">
+        <div className="space-y-6">
           {/* Standards Box */}
           <div className="bg-white border border-[#efedec] rounded-3xl p-6 md:p-8 shadow-sm">
             <h4 className="text-[0.625rem] font-bold uppercase tracking-wider text-[#511B29] mb-5 flex items-center gap-1.5 border-b border-[#efedec]/65 pb-3">
@@ -394,7 +370,7 @@ export default function ServiceDetailPage({ service, onBack, onBookService, lang
               {t.arrivalAlert}
             </div>
           </div>
-        </motion.div>
+        </div>
 
       </div>
 
@@ -411,7 +387,7 @@ export default function ServiceDetailPage({ service, onBack, onBookService, lang
       </div>
 
       {/* 3. FAQ Section */}
-      <motion.div variants={fadeUpVariants} className="mt-16 md:mt-24 pt-12 border-t border-[#efedec]">
+      <div className="mt-16 md:mt-24 pt-12 border-t border-[#efedec]">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
             <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-2.5 block">
@@ -466,7 +442,7 @@ export default function ServiceDetailPage({ service, onBack, onBookService, lang
             {t.back}
           </button>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

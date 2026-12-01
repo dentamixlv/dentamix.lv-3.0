@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { Content, isFilled } from "@prismicio/client";
 import { SliceComponentProps, PrismicRichText, JSXMapSerializer } from "@prismicio/react";
 import Link from 'next/link';
@@ -10,33 +9,6 @@ import { useParams } from 'next/navigation';
 import { ArrowRight, Star } from 'lucide-react';
 import { PrismicNextLink } from '@prismicio/next';
 import Badge from '../../components/Badge';
-
-/**
- * Variants for motion animations (identical to App.tsx).
- */
-const staggerContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05,
-    },
-  },
-} as const;
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 6 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'tween' as const,
-      ease: 'easeOut',
-      duration: 0.45,
-    },
-  },
-} as const;
 
 /**
  * Rich text serializer: maps heading1 → h1 with Hero styling,
@@ -102,36 +74,26 @@ export default function Hero({ slice }: HeroProps) {
         <div className="absolute inset-0 bg-white/65" />
       </div>
 
-      <motion.div
-        variants={staggerContainerVariants}
-        initial="hidden"
-        animate="visible"
-        className="max-w-4xl mx-auto px-6 w-full relative z-10 flex flex-col items-center text-center"
-      >
+      <div className="max-w-4xl mx-auto px-6 w-full relative z-10 flex flex-col items-center text-center">
         {/* Premium Care badge */}
         <Badge
           text={premiumTag}
           variant="default"
-          animated
-          variants={fadeUpVariants}
           className="mb-3 block"
           textSize="text-[0.625rem]"
           fontWeight="font-extrabold"
           plain={true}
         />
 
-        <motion.div variants={fadeUpVariants}>
+        <div>
           <PrismicRichText field={primary.title} components={richTextComponents} />
-        </motion.div>
+        </div>
 
-        <motion.div variants={fadeUpVariants}>
+        <div>
           <PrismicRichText field={primary.subtitle} components={richTextComponents} />
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={fadeUpVariants}
-          className="flex flex-col sm:flex-row gap-4 mt-10 w-full sm:w-auto justify-center"
-        >
+        <div className="flex flex-col sm:flex-row gap-4 mt-10 w-full sm:w-auto justify-center">
           {isFilled.link(primary.cta_link) ? (
             <PrismicNextLink
               field={primary.cta_link}
@@ -168,12 +130,11 @@ export default function Hero({ slice }: HeroProps) {
               {secondaryCtaText}
             </Link>
           )}
-        </motion.div>
+        </div>
 
         {/* Google Reviews rating number and stars text line */}
         {(ratingNumber || ratingText) && (
-          <motion.div
-            variants={fadeUpVariants}
+          <div
             className="mt-10 inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-[#efedec] shadow-xs text-left"
             id="hero-google-reviews"
           >
@@ -215,9 +176,9 @@ export default function Hero({ slice }: HeroProps) {
                 <span className="text-[#6A5B5E] font-medium">{ratingText}</span>
               )}
             </div>
-          </motion.div>
+          </div>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }

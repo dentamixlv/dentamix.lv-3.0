@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -12,29 +11,6 @@ import { SliceComponentProps } from "@prismicio/react";
 import { getBlogPosts } from '../../data';
 import { BlogPost } from '../../types';
 import { createClient } from '../../prismicio';
-
-const staggerContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05
-    }
-  }
-} as const;
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 6 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'tween' as const,
-      ease: 'easeOut',
-      duration: 0.45
-    }
-  }
-} as const;
 
 type BlogGridProps = SliceComponentProps<Content.BlogGridSlice, { prismicBlogPosts?: any[] }>;
 
@@ -169,13 +145,7 @@ export default function BlogGrid({ slice, context }: BlogGridProps) {
 
         {/* Header Block */}
         {!hideHeaderValue && (
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUpVariants}
-            className="text-center max-w-xl mx-auto mb-16"
-          >
+          <div className="text-center max-w-xl mx-auto mb-16">
             <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
               {t.tag}
             </span>
@@ -185,17 +155,12 @@ export default function BlogGrid({ slice, context }: BlogGridProps) {
             <p className="text-sm md:text-base text-[#6a5b5e] mt-2 font-medium">
               {t.sub}
             </p>
-          </motion.div>
+          </div>
         )}
 
         {/* Blogs cards list grid */}
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainerVariants}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10"
-        >
-          {posts.map((post) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+          {posts.map((post, idx) => {
             const item = inlineItems.find(it => {
               const slug = it.link_url ? it.link_url.replace(/^\/?(en\/)?blogs\//, '').replace(/\/?$/, '') : '';
               return slug === post.id;
@@ -203,8 +168,7 @@ export default function BlogGrid({ slice, context }: BlogGridProps) {
             const buttonText = item?.link_text || readPostLabel;
             const postUrl = item?.link_url || `${langPrefix}/blogs/${post.id}`;
             return (
-              <motion.div 
-                variants={fadeUpVariants}
+              <div 
                 key={post.id} 
                 className="bg-white border border-[#efedec] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between group"
                 id={`blog-card-${post.id}`}
@@ -217,6 +181,8 @@ export default function BlogGrid({ slice, context }: BlogGridProps) {
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 30vw"
                     className="object-cover hover-scale-103"
+                    priority={idx === 0}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
                   />
                 </Link>
 
@@ -248,10 +214,10 @@ export default function BlogGrid({ slice, context }: BlogGridProps) {
                     </Link>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
 
       </div>
     </section>

@@ -1,36 +1,12 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { MapPin, Phone, Mail, Clock, ArrowRight, AlertCircle, Map, Navigation } from 'lucide-react';
 import { getClinics } from '../../../data';
 
 interface ContactsClientProps {
   langCode: string;
 }
-
-const staggerContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05
-    }
-  }
-} as const;
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'tween' as const,
-      ease: 'easeOut',
-      duration: 0.55
-    }
-  }
-} as const;
 
 export default function ContactsClient({ langCode }: ContactsClientProps) {
   const isEn = langCode === 'en-us';
@@ -50,12 +26,7 @@ export default function ContactsClient({ langCode }: ContactsClientProps) {
 
   return (
     <div className="pt-8 pb-0 md:pt-12 md:pb-0 max-w-7xl mx-auto px-6">
-      <motion.div 
-        initial="hidden"
-        animate="visible"
-        variants={fadeUpVariants}
-        className="text-center max-w-2xl mx-auto mb-12"
-      >
+      <div className="text-center max-w-2xl mx-auto mb-12">
         <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
           {labels.tag}
         </span>
@@ -65,19 +36,12 @@ export default function ContactsClient({ langCode }: ContactsClientProps) {
         <p className="text-base text-[#6a5b5e] mt-2 font-medium">
           {labels.defaultSub}
         </p>
-      </motion.div>
+      </div>
 
       {/* Clinics addresses and embedded maps grids */}
-      <motion.div 
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={staggerContainerVariants}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-12"
-      >
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {clinics.map((clinic) => (
-          <motion.div 
-            variants={fadeUpVariants}
+          <div 
             key={clinic.id} 
             className="bg-white border border-[#efedec] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between group"
             id={`branch-block-${clinic.id}`}
@@ -243,9 +207,9 @@ export default function ContactsClient({ langCode }: ContactsClientProps) {
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

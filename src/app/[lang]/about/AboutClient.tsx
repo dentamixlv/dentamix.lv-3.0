@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { ArrowLeft, Bookmark } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -13,31 +12,10 @@ export default function AboutClient() {
   const isEn = langList === 'en' || (Array.isArray(langList) && langList[0] === 'en');
   const langPrefix = isEn ? '/en' : '';
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { type: 'tween' as const, ease: 'easeOut', duration: 0.55 }
-    }
-  } as const;
-
-  const staggerContainer = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.12, delayChildren: 0.05 }
-    }
-  } as const;
-
   return (
-    <motion.div 
-      initial="hidden"
-      animate="visible"
-      variants={staggerContainer}
-      className="py-16 md:py-24 max-w-7xl mx-auto px-6"
-    >
+    <div className="py-16 md:py-24 max-w-7xl mx-auto px-6">
       {/* Header Metadata block - Centered and full-width */}
-      <motion.div variants={fadeUpVariants} className="text-center w-full mb-12 animate-fade-in">
+      <div className="text-center w-full mb-12">
         <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block text-center">
           {isEn ? 'About the Clinic' : 'Par klīniku'}
         </span>
@@ -49,12 +27,12 @@ export default function AboutClient() {
             ? 'Modern dentistry combining advanced technology with personalized care in Riga and Adazi.'
             : 'Mūsdienīga zobārstniecība, kas apvieno jaunākās tehnoloģijas un individuālu pieeju Rīgā un Ādažos.'}
         </p>
-      </motion.div>
+      </div>
 
       {/* Article Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12 items-start text-left">
         {/* Main Content */}
-        <motion.div variants={fadeUpVariants} className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-6">
           <div className="text-base sm:text-lg leading-relaxed text-slate-800 space-y-6 font-normal">
             <p className="text-[#511B29] font-serif text-lg leading-relaxed border-l-2 border-[#de7c8a] pl-4 font-medium">
               {isEn
@@ -88,10 +66,10 @@ export default function AboutClient() {
                 : 'Nodrošināt pieejamu, augstas kvalitātes zobārstniecības aprūpi, izmantojot jaunākās tehnoloģijas, ar uzsvaru uz pacienta komfortu un ilgtermiņa mutes veselību.'}
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Info Sidebar */}
-        <motion.div variants={fadeUpVariants} className="space-y-6">
+        <div className="space-y-6">
           {/* Clinic Image in Sidebar */}
           <div className="relative aspect-[3/2] rounded-3xl overflow-hidden border border-[#efedec] bg-[#fbf9f8] shadow-sm">
             <Image
@@ -100,6 +78,8 @@ export default function AboutClient() {
               fill
               sizes="(max-width: 1024px) 100vw, 30vw"
               className="object-cover select-none"
+              priority
+              fetchPriority="high"
             />
           </div>
 
@@ -143,7 +123,7 @@ export default function AboutClient() {
               </li>
             </ul>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Back Button */}
@@ -156,6 +136,6 @@ export default function AboutClient() {
           {isEn ? 'Back to Home' : 'Atpakaļ uz sākumu'}
         </Link>
       </div>
-    </motion.div>
+    </div>
   );
 }

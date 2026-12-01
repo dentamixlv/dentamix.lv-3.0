@@ -7,21 +7,30 @@ import { SliceComponentProps } from "@prismicio/react";
 
 import CenasPage, { PriceItem } from '../../components/CenasPage';
 
-type PricelistProps = SliceComponentProps<Content.PricelistSlice>;
+type PricelistProps = SliceComponentProps<
+  Content.PricelistSlice,
+  { initialPriceItems?: PriceItem[] }
+>;
 
-export default function Pricelist({ slice }: PricelistProps) {
+export default function Pricelist({ slice, context }: PricelistProps) {
   const router = useRouter();
   const params = useParams();
   const langList = params?.lang;
   const isEn = langList === 'en' || (Array.isArray(langList) && langList.length > 0 && langList[0] === 'en');
   const langCode = isEn ? 'en-us' : 'lv';
 
-  const [priceItems, setPriceItems] = useState<PriceItem[] | undefined>(undefined);
+  const hasInitialItems = Array.isArray(context?.initialPriceItems) && context.initialPriceItems.length > 0;
+  const [priceItems, setPriceItems] = useState<PriceItem[] | undefined>(
+    hasInitialItems ? context.initialPriceItems : undefined
+  );
 
   useEffect(() => {
+    if (hasInitialItems) {
+      return;
+    }
     const fetchPrices = async () => {
       try {
-        const response = await fetch(`/api/prices?lang=${langCode}&t=${Date.now()}`, {
+        const response = await fetch(`/api/prices?lang=${langCode}`, {
           cache: 'no-store'
         });
         if (!response.ok) {
@@ -36,7 +45,7 @@ export default function Pricelist({ slice }: PricelistProps) {
       }
     };
     fetchPrices();
-  }, [langCode]);
+  }, [langCode, hasInitialItems]);
 
   const handleBook = () => {
     router.push(langCode === 'en-us' ? '/en/contacts' : '/kontakti');
@@ -51,5 +60,3 @@ export default function Pricelist({ slice }: PricelistProps) {
     />
   );
 }
-
-

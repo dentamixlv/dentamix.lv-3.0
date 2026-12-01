@@ -4,16 +4,14 @@ import './globals.css';
 import { createClient } from '../prismicio';
 
 const manrope = Manrope({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-manrope',
-  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
 });
 
 const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-playfair',
-  weight: ['400', '500', '600', '700', '800', '900'],
   display: 'swap',
 });
 

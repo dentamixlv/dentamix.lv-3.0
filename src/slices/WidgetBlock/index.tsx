@@ -3,11 +3,10 @@
 import React from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
-import { motion } from 'motion/react';
-import * as LucideIcons from 'lucide-react';
+import { getLucideIcon } from '../../components/DynamicIcon';
 
 import { getDoctors } from '../../data';
-import { Doctor, GroupedWidget } from '../../types';
+import { GroupedWidget } from '../../types';
 import { PrismicRichText, JSXMapSerializer } from '@prismicio/react';
 
 const richTextComponents: JSXMapSerializer = {
@@ -124,21 +123,8 @@ export default function WidgetBlock({ slice, context }: WidgetBlockProps) {
     }
   }
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1, 
-      transition: { type: 'tween', ease: 'easeOut', duration: 0.45 }
-    }
-  } as const;
-
   return (
-    <motion.div 
-      initial="hidden"
-      animate="visible"
-      variants={fadeUpVariants}
-      className="space-y-6"
-    >
+    <div className="space-y-6">
       {/* Portrait Image in Sidebar */}
       <div className="relative aspect-[3/2] rounded-3xl overflow-hidden border border-[#efedec] bg-[#fbf9f8] shadow-sm hover:shadow-xl transition-shadow duration-300">
         <Image
@@ -147,6 +133,8 @@ export default function WidgetBlock({ slice, context }: WidgetBlockProps) {
           fill
           sizes="(max-width: 1024px) 100vw, 30vw"
           className="object-cover select-none"
+          priority
+          fetchPriority="high"
         />
       </div>
 
@@ -154,14 +142,7 @@ export default function WidgetBlock({ slice, context }: WidgetBlockProps) {
       {groupedWidgets.length > 0 && (
         <div className="bg-white border border-[#efedec] rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 space-y-6">
           {groupedWidgets.map((widget, idx) => {
-            const toPascalCase = (str: string) => {
-              return str
-                .split('-')
-                .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-                .join('');
-            };
-            const pascalName = toPascalCase(widget.icon);
-            const IconComponent = (LucideIcons as any)[pascalName] || LucideIcons.Award;
+            const IconComponent = getLucideIcon(widget.icon, 'Award');
             return (
               <div key={idx} className="space-y-3">
                 <h3 className="text-sm font-serif font-bold text-[#511B29] tracking-tight flex items-center gap-2 border-b border-[#efedec] pb-2">
@@ -187,6 +168,6 @@ export default function WidgetBlock({ slice, context }: WidgetBlockProps) {
           })}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

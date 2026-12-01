@@ -1,8 +1,6 @@
 'use client';
 
 import { ArrowLeft, SquareArrowOutUpRight } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
-import { motion } from 'motion/react';
 import Image from 'next/image';
 import { SliceZone, PrismicRichText, JSXMapSerializer } from '@prismicio/react';
 import { PrismicNextLink } from '@prismicio/next';
@@ -11,6 +9,7 @@ import { Doctor, GroupedWidget } from '../types';
 import { getTestimonials } from '../data';
 import TestimonialCard from './TestimonialCard';
 import CTABlock from './CTABlock';
+import { getLucideIcon } from './DynamicIcon';
 
 const richTextComponents = {
   paragraph: ({ children }: any) => <span className="inline">{children}</span>,
@@ -123,22 +122,6 @@ export default function DoctorProfilePage({ doctor, onBack, onBook, langCode = '
     }
   }
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { type: 'tween', ease: 'easeOut', duration: 0.55 }
-    }
-  } as const;
-
-  const staggerContainer = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.12, delayChildren: 0.05 }
-    }
-  } as const;
-
   const t = {
     specializations: isEn ? 'Specializations' : 'Specialitātes',
     education: isEn ? 'Education' : 'Izglītība',
@@ -163,17 +146,14 @@ export default function DoctorProfilePage({ doctor, onBack, onBook, langCode = '
   const ctaLinkBlank = doctor.ctaLinkBlank ?? false;
 
   return (
-    <motion.div 
-      initial="hidden"
-      animate="visible"
-      variants={staggerContainer}
+    <div 
       className="pt-2 pb-16 md:pt-4 md:pb-24 max-w-7xl mx-auto px-6"
       id={`doctor-profile-page-${doctor.id}`}
     >
       {/* Article Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12 items-start text-left">
         {/* Main Content (Bio) */}
-        <motion.div variants={fadeUpVariants} className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-6">
           <div className="space-y-6">
             <p className="text-base md:text-lg font-serif font-medium text-[#511B29] leading-relaxed border-l-2 border-[#de7c8a] pl-4">
               {doctor.fullBio}
@@ -224,10 +204,10 @@ export default function DoctorProfilePage({ doctor, onBack, onBook, langCode = '
               id="doctor-profile-cta-btn"
             />
           </div>
-        </motion.div>
+        </div>
 
         {/* Info Sidebar */}
-        <motion.div variants={fadeUpVariants} className="space-y-6">
+        <div className="space-y-6">
           {/* Doctor Portrait Image in Sidebar */}
           <div className="relative aspect-[3/2] rounded-3xl overflow-hidden border border-[#efedec] bg-[#fbf9f8] shadow-sm hover:shadow-xl transition-shadow duration-300">
             <Image
@@ -237,15 +217,14 @@ export default function DoctorProfilePage({ doctor, onBack, onBook, langCode = '
               sizes="(max-width: 1024px) 100vw, 30vw"
               className="object-cover select-none"
               priority
+              fetchPriority="high"
             />
           </div>
 
           {/* Credentials Card */}
           <div className="bg-white border border-[#efedec] rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 space-y-6">
             {widgets.map((widget, idx) => {
-              // Resolve Lucide icon component dynamically (handles lowercase/PascalCase formats)
-              const name = widget.icon.charAt(0).toUpperCase() + widget.icon.slice(1);
-              const IconComponent = (LucideIcons as any)[name] || (LucideIcons as any)[widget.icon] || LucideIcons.Award;
+              const IconComponent = getLucideIcon(widget.icon, 'Award');
               return (
                 <div key={idx} className="space-y-3">
                   <h3 className="text-sm font-serif font-bold text-[#511B29] tracking-tight flex items-center gap-2 border-b border-[#efedec] pb-2">
@@ -270,7 +249,7 @@ export default function DoctorProfilePage({ doctor, onBack, onBook, langCode = '
               );
             })}
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Back Button underneath */}
@@ -285,6 +264,6 @@ export default function DoctorProfilePage({ doctor, onBack, onBook, langCode = '
           </button>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

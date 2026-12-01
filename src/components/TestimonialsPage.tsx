@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { CalendarDays, Quote } from 'lucide-react';
 import { Testimonial } from '../types';
 import TestimonialCard from './TestimonialCard';
@@ -111,35 +110,11 @@ export default function TestimonialsPage({ onBook, langCode = 'lv', customTestim
     }
   ];
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { type: 'tween' as const, ease: 'easeOut', duration: 0.55 }
-    }
-  } as const;
-
-  const staggerContainer = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.05
-      }
-    }
-  } as const;
-
   return (
     <div className={isEmbedded ? "pt-2 pb-0" : `${hideHeader ? 'pt-2 pb-16 md:pt-4 md:pb-24' : 'pt-8 pb-16 md:pt-12 md:pb-24'} max-w-7xl mx-auto px-6`} id="testimonials-page-view">
       {/* 1. Header with same badge and style */}
       {!hideHeader && (
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={fadeUpVariants}
-          className="text-center max-w-2xl mx-auto mb-12"
-        >
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
             {isEn ? 'DENTAMIC ADVANTAGES' : 'DENTAMIC PRIEKŠROCĪBAS'}
           </span>
@@ -151,22 +126,16 @@ export default function TestimonialsPage({ onBook, langCode = 'lv', customTestim
               ? 'Genuine feedback and heartwarming stories from our patients about their treatment.'
               : 'Mūsu pacientu patiesas atsauksmes un sirsnīgi pieredzes stāsti par veikto ārstēšanu.'}
           </p>
-        </motion.div>
+        </div>
       )}
 
       {/* 3. Testimonial Cards Layout matching Doctors / Services Grid Style */}
-      <motion.div 
-        initial="hidden"
-        animate="visible"
-        variants={staggerContainer}
-        className={isEmbedded ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10"}
-      >
+      <div className={isEmbedded ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10"}>
         {testimonialsData.length > 0 ? (
           testimonialsData.map((item) => (
             <TestimonialCard 
               key={item.id} 
               item={item} 
-              variants={fadeUpVariants} 
             />
           ))
         ) : (
@@ -180,7 +149,7 @@ export default function TestimonialsPage({ onBook, langCode = 'lv', customTestim
             </p>
           </div>
         )}
-      </motion.div>
+      </div>
 
       {/* 4. Bottom Quality Standard CTA */}
       {!hideHeader && (

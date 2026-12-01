@@ -242,6 +242,7 @@ export default function Header({
               alt={logoImage.alt || logoText || "Dentamix"} 
               width={logoImage.dimensions?.width || 120}
               height={logoImage.dimensions?.height || 50}
+              priority
               className="h-14 md:h-16 w-auto object-contain transition-opacity group-hover:opacity-90"
             />
           ) : (

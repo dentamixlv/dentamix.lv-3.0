@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import * as LucideIcons from 'lucide-react';
-import { Volume2, VolumeX, Play, Pause } from 'lucide-react';
+import { Volume2, VolumeX, Play, Pause, Video } from 'lucide-react';
 import Image from 'next/image';
+import { getLucideIcon } from '../../components/DynamicIcon';
 
 export interface VideoBlockSliceDefaultPrimary {
   video_file?: {
@@ -48,15 +47,6 @@ export type VideoBlockProps = {
     [key: string]: any;
   };
 };
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 6 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { type: 'tween', ease: 'easeOut', duration: 0.45 }
-  }
-} as const;
 
 /**
  * Extracts YouTube video ID from various YouTube URL formats
@@ -137,24 +127,10 @@ export default function VideoBlock({ slice, context }: VideoBlockProps) {
     setIsMuted(nextMuted);
   };
 
-  // Convert icon name to PascalCase for Lucide lookup
-  const toPascalCase = (str: string) => {
-    return str
-      .split(/[-_]/)
-      .map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-      .join('');
-  };
-
-  const iconName = primary?.widget_icon ? toPascalCase(primary.widget_icon.trim()) : 'Video';
-  const IconComponent = (LucideIcons as any)[iconName] || LucideIcons.Video;
+  const IconComponent = getLucideIcon(primary?.widget_icon, 'Video');
 
   return (
-    <motion.div 
-      initial="hidden"
-      animate="visible"
-      variants={fadeUpVariants}
-      className={isEmbedded ? "space-y-4" : "max-w-7xl mx-auto px-6 space-y-4"}
-    >
+    <div className={isEmbedded ? "space-y-4" : "max-w-7xl mx-auto px-6 space-y-4"}>
       {/* Optional Widget Title Header (styled like other sidebar widgets) */}
       {primary?.widget_title && (
         <div className="bg-white border border-[#efedec] rounded-2xl px-5 py-3.5 shadow-sm">
@@ -240,7 +216,7 @@ export default function VideoBlock({ slice, context }: VideoBlockProps) {
         ) : (
           /* Placeholder in Prismic when no source is selected */
           <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-slate-400 bg-slate-50 p-6 text-center">
-            <LucideIcons.Video className="w-8 h-8 text-[#de7c8a] opacity-80" />
+            <Video className="w-8 h-8 text-[#de7c8a] opacity-80" />
             <span className="text-xs font-medium text-slate-500">VideoBlock (YouTube, WebM vai MP4 video)</span>
           </div>
         )}
@@ -252,6 +228,6 @@ export default function VideoBlock({ slice, context }: VideoBlockProps) {
           {primary.caption}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }

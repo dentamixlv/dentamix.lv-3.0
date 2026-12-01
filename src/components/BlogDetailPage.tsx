@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { ArrowLeft, Bookmark } from 'lucide-react';
-import { motion } from 'motion/react';
 import Image from 'next/image';
 import { BlogPost } from '../types';
 
@@ -15,32 +14,13 @@ interface BlogDetailPageProps {
 export default function BlogDetailPage({ post, onBack, langCode = 'lv' }: BlogDetailPageProps) {
   const isEn = langCode === 'en-us';
 
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { type: 'tween' as const, ease: 'easeOut', duration: 0.55 }
-    }
-  } as const;
-
-  const staggerContainer = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.12, delayChildren: 0.05 }
-    }
-  } as const;
-
   return (
-    <motion.div 
-      initial="hidden"
-      animate="visible"
-      variants={staggerContainer}
+    <div 
       className="pt-8 pb-16 md:pt-12 md:pb-24 max-w-7xl mx-auto px-6"
       id={`blog-detail-page-${post.id}`}
     >
       {/* Header Metadata block - Centered and full-width */}
-      <motion.div variants={fadeUpVariants} className="text-center w-full mb-12 animate-fade-in">
+      <div className="text-center w-full mb-12">
         <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block text-center">
           {post.category}
         </span>
@@ -51,12 +31,12 @@ export default function BlogDetailPage({ post, onBack, langCode = 'lv' }: BlogDe
           {post.description}
         </p>
         
-      </motion.div>
+      </div>
 
       {/* Article Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12 items-start text-left">
         {/* Main Content */}
-        <motion.div variants={fadeUpVariants} className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-6">
           <div>
             {post.detailedContent.map((paragraph, idx) => {
               const trimmed = paragraph.trim();
@@ -86,10 +66,10 @@ export default function BlogDetailPage({ post, onBack, langCode = 'lv' }: BlogDe
                 : 'Mūsu speciālisti ir pilnībā sertificēti un kaislīgi savā darbā. Piesakieties uz konsultāciju, lai risinātu jebkurus jautājumus par viena zoba vai visa sakodiena estētiku vai ķirurģiju.'}
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Info Sidebar */}
-        <motion.div variants={fadeUpVariants} className="space-y-6">
+        <div className="space-y-6">
           {/* Blog Post Image in Sidebar */}
           <div className="relative aspect-[3/2] rounded-3xl overflow-hidden border border-[#efedec] bg-[#fbf9f8] shadow-sm">
             <Image
@@ -98,6 +78,8 @@ export default function BlogDetailPage({ post, onBack, langCode = 'lv' }: BlogDe
               fill
               sizes="(max-width: 1024px) 100vw, 30vw"
               className="object-cover select-none"
+              priority
+              fetchPriority="high"
             />
           </div>
 
@@ -134,7 +116,7 @@ export default function BlogDetailPage({ post, onBack, langCode = 'lv' }: BlogDe
             </ul>
           </div>
 
-        </motion.div>
+        </div>
       </div>
 
       {/* Back Button underneath the blog post info */}
@@ -147,6 +129,6 @@ export default function BlogDetailPage({ post, onBack, langCode = 'lv' }: BlogDe
           {isEn ? 'Back to Blog' : 'Atpakaļ uz blogu'}
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 }

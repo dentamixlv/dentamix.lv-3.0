@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { MapPin, Phone, Mail, Clock, ArrowRight, AlertCircle, Map, Navigation, Star, ExternalLink } from 'lucide-react';
 import { useParams } from 'next/navigation';
 
@@ -39,29 +38,6 @@ interface ContactBlockProps {
   slice: ContactBlockSlice;
 }
 
-const staggerContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05
-    }
-  }
-} as const;
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 6 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'tween' as const,
-      ease: 'easeOut',
-      duration: 0.45
-    }
-  }
-} as const;
-
 export default function ContactBlock({ slice }: ContactBlockProps) {
   const params = useParams();
   const langList = params?.lang;
@@ -78,13 +54,7 @@ export default function ContactBlock({ slice }: ContactBlockProps) {
   return (
     <div className={`${sectionClass} max-w-7xl mx-auto px-6`}>
       {/* Clinics address blocks and maps */}
-      <motion.div 
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={staggerContainerVariants}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-12"
-      >
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {slice.items.map((item, idx) => {
           const branchBadge = item.badge_text || '';
           const branchTitle = item.title || '';
@@ -116,8 +86,7 @@ export default function ContactBlock({ slice }: ContactBlockProps) {
           const directUrl = isShareLink ? rawMapUrl : '';
 
           return (
-            <motion.div 
-              variants={fadeUpVariants}
+            <div 
               key={idx} 
               className="bg-white border border-[#efedec] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between group"
               id={`contact-block-branch-${idx}`}
@@ -319,10 +288,10 @@ export default function ContactBlock({ slice }: ContactBlockProps) {
 
 
               </div>
-            </motion.div>
+            </div>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 }
