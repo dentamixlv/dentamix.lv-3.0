@@ -183,15 +183,15 @@ export default function Footer({
 
         {/* Column 2: Mūsu Klīnikas */}
         <div>
-          <h4 className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-6">
+          <h2 className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-6">
             {clinicsTitle || t.ourClinics}
-          </h4>
+          </h2>
           <div className="flex flex-col gap-8">
             {clinicsToRender.map((clinic) => (
               <div key={clinic.id} className="group">
-                <h5 className="text-sm font-bold text-white tracking-wide uppercase mb-2">
+                <h3 className="text-sm font-bold text-white tracking-wide uppercase mb-2">
                   {clinic.name}
-                </h5>
+                </h3>
                 
                 <div className="flex flex-col gap-2 text-sm text-[#989999]">
                   {/* Row 1: Phone */}
@@ -296,9 +296,9 @@ export default function Footer({
 
         {/* Column 3: Darba Laiks */}
         <div>
-          <h4 className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-6">
+          <h2 className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-6">
             {workingHoursTitle || t.workingHours}
-          </h4>
+          </h2>
           
           <div className="flex flex-col gap-8">
             {clinicsToRender.map((clinic) => (
@@ -306,9 +306,9 @@ export default function Footer({
                 key={`hours-${clinic.id}`} 
                 className="group"
               >
-                <h5 className="text-sm font-bold text-white tracking-wide uppercase mb-2">
+                <h3 className="text-sm font-bold text-white tracking-wide uppercase mb-2">
                   {clinic.name}
-                </h5>
+                </h3>
                 
                 <div className="flex flex-col gap-2 text-sm text-[#989999]">
                   {/* Row 1: Weekdays */}

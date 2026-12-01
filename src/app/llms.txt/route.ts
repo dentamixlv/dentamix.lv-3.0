@@ -75,6 +75,8 @@ ${blogsEn.map(b => `- [${b.title}](${baseUrl}/en/blogs/${b.id}): ${b.description
 ## Optional
 
 - [Full Content Directory](${baseUrl}/llms-full.txt): Consolidated markdown of all doctors, services, prices, and clinic information.
+- [MCP Manifest](${baseUrl}/mcp.json): Model Context Protocol server manifest.
+- [MCP Endpoint](${baseUrl}/api/mcp): Streamable HTTP MCP server exposing clinic contacts, services, doctors, and prices.
 `;
 
   return new Response(md, {

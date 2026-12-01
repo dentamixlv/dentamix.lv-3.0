@@ -52,6 +52,10 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: [
           {
+            key: "Vary",
+            value: "Accept",
+          },
+          {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self';",

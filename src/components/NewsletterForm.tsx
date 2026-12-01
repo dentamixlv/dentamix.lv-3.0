@@ -138,9 +138,9 @@ export default function NewsletterForm({
   if (variant === 'footer') {
     return (
       <div className={`flex flex-col gap-4 w-full md:max-w-sm ${className}`}>
-        <h4 className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a]">
+        <h2 className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a]">
           {displayTitle}
-        </h4>
+        </h2>
         <p className="text-sm text-[#989999] leading-relaxed font-medium">
           {displayDesc}
         </p>
@@ -328,9 +328,9 @@ export default function NewsletterForm({
         <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] block">
           {displayBadge}
         </span>
-        <h4 className="text-3xl sm:text-4xl font-serif font-bold text-[#511B29] tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#511B29] tracking-tight">
           {displayTitle}
-        </h4>
+        </h2>
         <p className="text-base text-[#6a5b5e] leading-relaxed">
           {displayDesc}
         </p>
