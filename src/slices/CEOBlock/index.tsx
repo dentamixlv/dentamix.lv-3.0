@@ -144,9 +144,9 @@ export default function CEOBlock({ slice }: CEOBlockProps) {
             <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
               {leaderTag}
             </span>
-            <h3 className="text-3xl font-serif font-bold text-[#511B29] mt-2 tracking-tight">
+            <h2 className="text-3xl font-serif font-bold text-[#511B29] mt-2 tracking-tight">
               {name}
-            </h3>
+            </h2>
             
             {/* Pink accent bar */}
             <div className="w-12 h-1 bg-[#de7c8a] mt-3 mb-6" />

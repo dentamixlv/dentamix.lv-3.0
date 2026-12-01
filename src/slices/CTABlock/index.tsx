@@ -14,14 +14,14 @@ import ReusableCTABlock from '../../components/CTABlock';
  */
 const richTextComponents: JSXMapSerializer = {
   heading1: ({ children }) => (
-    <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#511B29] tracking-tight">
+    <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#511B29] tracking-tight">
       {children}
-    </h3>
+    </h2>
   ),
   heading2: ({ children }) => (
-    <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#511B29] tracking-tight">
+    <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#511B29] tracking-tight">
       {children}
-    </h3>
+    </h2>
   ),
   heading3: ({ children }) => (
     <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#511B29] tracking-tight">

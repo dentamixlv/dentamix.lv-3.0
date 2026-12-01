@@ -1,5 +1,4 @@
 import React from 'react';
-import Script from 'next/script';
 import { Metadata } from 'next';
 import { getClinics } from '../data';
 
@@ -63,9 +62,8 @@ export function SEOStructuredData({
   }
 
   return (
-    <Script
+    <script
       id={`jsonld-seo-${id}`}
-      strategy="afterInteractive"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
@@ -183,9 +181,8 @@ export function SEOBlogPostStructuredData({
   }
 
   return (
-    <Script
+    <script
       id={`jsonld-blog-seo-${id}`}
-      strategy="afterInteractive"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
@@ -226,9 +223,8 @@ export function SEOMedicalProcedureStructuredData({
   }
 
   return (
-    <Script
+    <script
       id={`jsonld-procedure-seo-${id}`}
-      strategy="afterInteractive"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
@@ -328,17 +324,32 @@ export function SEODentistStructuredData({ locale, prismicClinics, settingsData 
       }
     }
 
+    const clinicPhone = clinic.phone || "+371 29419999";
+    const clinicEmail = clinic.email || "info@dentamix.lv";
     const clinicSchema: Record<string, any> = {
       "@context": "https://schema.org",
-      "@type": "Dentist",
+      "@type": ["Dentist", "MedicalOrganization"],
       "@id": `${siteUrl}/#clinic-${isAdazi ? 'adazi' : 'riga'}`,
       "name": clinic.name || (isAdazi ? "Dentamix Ādaži" : "Dentamix Rīga"),
-      "telephone": clinic.phone || "+371 29419999",
-      "email": clinic.email || "info@dentamix.lv",
+      "description": isEn
+        ? "Premium dental clinic in Riga and Adazi offering aesthetic dentistry, dental implants, orthodontics, endodontics, and oral hygiene."
+        : "Premium zobārstniecības klīnika Rīgā un Ādažos — estētiskā zobārstniecība, zobu implanti, ortodontija, endodontija un mutes higiēna.",
+      "telephone": clinicPhone,
+      "email": clinicEmail,
       "url": siteUrl,
       "logo": "https://dentamix.lv/favicon.ico",
       "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800",
       "priceRange": priceRange,
+      "knowsAbout": isEn
+        ? ["Dentistry", "Dental Implants", "Aesthetic Dentistry", "Orthodontics", "Oral Hygiene"]
+        : ["Zobārstniecība", "Zobu implanti", "Estētiskā zobārstniecība", "Ortodontija", "Zobu higiēna"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": clinicPhone,
+        "email": clinicEmail,
+        "contactType": "customer service",
+        "availableLanguage": ["Latvian", "English"]
+      },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": streetAddress,
@@ -379,9 +390,8 @@ export function SEODentistStructuredData({ locale, prismicClinics, settingsData 
   });
 
   return (
-    <Script
+    <script
       id="jsonld-dentist-seo"
-      strategy="afterInteractive"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
     />

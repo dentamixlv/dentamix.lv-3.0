@@ -221,9 +221,9 @@ export default function TestimonialBlock({ slice, context }: TestimonialBlockPro
               <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-[#de7c8a] mb-3 block">
                 {badgeText}
               </span>
-              <h3 className="text-3xl font-serif font-bold text-[#511B29] mt-2 tracking-tight">
+              <h2 className="text-3xl font-serif font-bold text-[#511B29] mt-2 tracking-tight">
                 {title}
-              </h3>
+              </h2>
               <p className="text-sm md:text-base text-[#6a5b5e] mt-2 font-medium">
                 {subtitle}
               </p>

@@ -18,6 +18,15 @@ function handleRequest(request: NextRequest) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
+  // Serve Markdown when AI agents request Accept: text/markdown
+  const acceptHeader = request.headers.get('accept') || '';
+  if (acceptHeader.includes('text/markdown')) {
+    const mdUrl = request.nextUrl.clone();
+    mdUrl.pathname = '/api/markdown';
+    mdUrl.searchParams.set('path', pathname);
+    return NextResponse.rewrite(mdUrl, { request: { headers: requestHeaders } });
+  }
+
   // Normalize en-us to en (e.g. resolved paths from Prismic link fields)
   if (pathname.startsWith('/en-us')) {
     const url = request.nextUrl.clone();
@@ -276,11 +285,18 @@ function handleRequest(request: NextRequest) {
 export function proxy(request: NextRequest) {
   const response = handleRequest(request);
 
-  // Inject HTTP security headers
+  // Inject HTTP security headers and Vary: Accept for content negotiation
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
+
+  const existingVary = response.headers.get('Vary');
+  if (!existingVary) {
+    response.headers.set('Vary', 'Accept');
+  } else if (!existingVary.toLowerCase().includes('accept')) {
+    response.headers.set('Vary', `${existingVary}, Accept`);
+  }
 
   return response;
 }
