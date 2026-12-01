@@ -1,5 +1,4 @@
 import { Manrope, Playfair_Display } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css';
 import { createClient } from '../prismicio';
 
@@ -83,6 +82,21 @@ export default async function RootLayout({
     <html lang={htmlLang} className={`${manrope.variable} ${playfairDisplay.variable}`}>
       <head>
         <link rel="alternate" type="text/markdown" title="LLM-friendly version" href="/llms.txt" />
+        {/* Google tag (gtag.js) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-H5G60JK2JS"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-H5G60JK2JS');
+            `,
+          }}
+        />
         <style dangerouslySetInnerHTML={{ __html: `
           :root {
             --main-color: ${mainColor};
@@ -174,19 +188,6 @@ export default async function RootLayout({
       </head>
       <body className="antialiased text-[#1a1718] bg-[#fbf9f8] flex flex-col min-h-screen">
         {children}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-H5G60JK2JS"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-H5G60JK2JS');
-          `}
-        </Script>
       </body>
     </html>
   );
